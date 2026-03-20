@@ -1,7 +1,30 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-const DancingText = ({ text, className = "", delay = 0 }) => {
+// Rainbow colors matching the logo gradient: A-K-S-H-A-R-A (space) H-I-G-H (space) S-C-H-O-O-L
+const RAINBOW_COLORS = [
+  '#EF2A24', // A - red
+  '#F26522', // K - orange
+  '#F7941D', // S - amber-orange
+  '#8DC63F', // H - yellow-green
+  '#39B54A', // A - green
+  '#662D91', // R - purple
+  '#C2185B', // A - dark pink
+  null,       //   - space
+  '#E91E8C', // H - magenta-pink
+  '#C2185B', // I - pink
+  '#9C27B0', // G - violet
+  '#673AB7', // H - deep purple
+  null,       //   - space
+  '#F06292', // S - light pink
+  '#7B1FA2', // C - purple
+  '#1976D2', // H - blue
+  '#0288D1', // O - light blue
+  '#00838F', // O - teal
+  '#00897B', // L - teal-green
+];
+
+const DancingText = ({ text, className = "", delay = 0, rainbow = false }) => {
   const letters = text.split("");
 
   // Container variants to stagger the children (letters)
@@ -33,7 +56,7 @@ const DancingText = ({ text, className = "", delay = 0 }) => {
       opacity: 0,
       y: 20,
       x: -15,
-      filter: "blur(4px)", // Adds a "flying/speed" filter effect initially
+      filter: "blur(4px)",
     },
   };
 
@@ -45,18 +68,22 @@ const DancingText = ({ text, className = "", delay = 0 }) => {
       viewport={{ once: true, margin: "-50px" }}
       className={`${className} inline-flex overflow-hidden pb-1`}
     >
-      {letters.map((letter, index) => (
-        <motion.span
-          key={index}
-          variants={child}
-          style={{ 
-            display: letter === " " ? "inline" : "inline-block",
-            whiteSpace: "pre"
-          }}
-        >
-          {letter === " " ? "\u00A0" : letter}
-        </motion.span>
-      ))}
+      {letters.map((letter, index) => {
+        const color = rainbow && RAINBOW_COLORS[index] ? RAINBOW_COLORS[index] : undefined;
+        return (
+          <motion.span
+            key={index}
+            variants={child}
+            style={{ 
+              display: letter === " " ? "inline" : "inline-block",
+              whiteSpace: "pre",
+              ...(color ? { color } : {}),
+            }}
+          >
+            {letter === " " ? "\u00A0" : letter}
+          </motion.span>
+        );
+      })}
     </motion.span>
   );
 };

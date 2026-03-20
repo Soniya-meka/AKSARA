@@ -28,7 +28,7 @@ body {
   color: #1a1a1a;
   background-color: #f8fafc;
   /* Add an almost opaque white gradient over the pattern to make it an aesthetic, subtle background */
-  background-image: linear-gradient(rgba(248, 250, 252, 0.92), rgba(248, 250, 252, 0.92)), url('./assets/school_pattern.png');
+  background-image: linear-gradient(rgba(248, 250, 252, 0.92), rgba(248, 250, 252, 0.92)), url('/assets/school_pattern.png');
   background-repeat: repeat;
   background-attachment: fixed;
   background-size: 350px; /* Reduced from 800px to make the pattern smaller */

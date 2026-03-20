@@ -5,20 +5,20 @@ import { ChevronRight, ChevronLeft } from 'lucide-react';
 const Hero = () => {
   const slides = [
     {
-      image: "/src/assets/admission_banner.jpg",
+      image: "/assets/admission_banner.jpg",
       showOverlay: true,
       buttonText: "ADMISSIONS OPEN 2026-27"
     },
     {
-      image: "/src/assets/handshake.jpg",
+      image: "/assets/handshake.jpg",
       showOverlay: false
     },
     {
-      image: "/src/assets/science_fair_visit.jpg",
+      image: "/assets/science_fair_visit.jpg",
       showOverlay: false
     },
     {
-      image: "/src/assets/graduation_1.jpg",
+      image: "/assets/graduation_1.jpg",
       showOverlay: false
     }
   ];
@@ -51,21 +51,15 @@ const Hero = () => {
           transition={{ duration: 0.8 }}
           className="absolute inset-0 z-0"
         >
-          {/* Background Layer: Blurred and Stretched to fill edges (Mirror Effect) */}
+          {/* Main Background Image - Set to Cover for "Full Size" look */}
           <div 
-            className="absolute inset-0 bg-cover bg-center blur-2xl scale-110 opacity-30"
+            className="absolute inset-0 bg-cover bg-center z-10"
             style={{ backgroundImage: `url("${slides[current].image}")` }}
-          />
-          
-          {/* Foreground Layer: Sharp and Contained to see the full photo without cropping */}
-          <div 
-            className="absolute inset-0 bg-contain bg-center bg-no-repeat z-10"
-            style={{ backgroundImage: `url("${slides[current].image}")` }}
-          />
-
-          {/* Subtle Contrast Overlays for Light Theme */}
-          <div className="absolute inset-0 bg-white/20 z-20" />
-          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#f8fafc]/80 to-transparent z-20" />
+          >
+            {/* Subtle Overlay for better text/button readability */}
+            <div className="absolute inset-0 bg-black/10 z-20" />
+            <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#f8fafc]/60 to-transparent z-20" />
+          </div>
         </motion.div>
       </AnimatePresence>
 
